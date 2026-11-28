@@ -25,6 +25,7 @@
   .today-banner.audi   { background: #0055b3; }
   .today-banner.kodiaq   { background: #8b5a00; }
   .today-banner.octavia  { background: #5a6472; }
+  .today-banner.bmw      { background: #1c69d4; }
   .today-banner.no-res { background: #8e8e93; }
   .today-banner.dup    { background: #ff9500; }
   .today-banner .ti  { font-size: 28px; }
@@ -42,6 +43,7 @@
   .car-tab.active-audi   { background: #ffffff; color: #1c1c1e; box-shadow: inset 0 0 0 1.5px #bbb; }
   .car-tab.active-kodiaq  { background: #868b91; color: #fff; }
   .car-tab.active-octavia { background: #5a6472; color: #fff; }
+  .car-tab.active-bmw     { background: #1c69d4; color: #fff; }
 
   .time-tabs { display: flex; margin: 8px 16px; background: #e5e5ea; border-radius: 10px; padding: 2px; }
   .time-tab { flex: 1; text-align: center; padding: 6px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; color: #8e8e93; border: none; background: none; }
@@ -70,6 +72,7 @@
   .car-audi   { background: #d1e8ff; color: #0055b3; }
   .car-kodiaq  { background: #f5e6d4; color: #8b5a00; }
   .car-octavia { background: #e8eaed; color: #3c4043; }
+  .car-bmw     { background: #d6e8ff; color: #1c69d4; }
 
   .loc-SHQ { border-left: 4px solid #007aff; }
   .loc-NHQ { border-left: 4px solid #ff9500; }
@@ -97,6 +100,7 @@
     <button class="car-tab"            id="ct-audi"   onclick="setCar('audi')"><span class="tab-car">🚗 Audi</span><span class="tab-rz">6AK5140</span></button>
     <button class="car-tab"            id="ct-kodiaq"  onclick="setCar('kodiaq')"><span class="tab-car">🚐 Kodiaq</span><span class="tab-rz">8AN9096</span></button>
     <button class="car-tab"            id="ct-octavia" onclick="setCar('octavia')"><span class="tab-car">🚘 Octavia</span><span class="tab-rz">9AX0827</span></button>
+    <button class="car-tab"            id="ct-bmw"     onclick="setCar('bmw')"><span class="tab-car">🚙 BMW</span><span class="tab-rz">5AD2647</span></button>
   </div>
   <div class="time-tabs">
     <button class="time-tab active" onclick="setTime('upcoming')">Nadcházející</button>
@@ -207,24 +211,24 @@ const DATA = [
   { date:'2026-11-26', car:'Octavia',     loc:'SHQ0', user:'Josh',     dup:false },
   { date:'2026-11-27', car:'Octavia',     loc:'SHQ0', user:'Josh',     dup:false },
   { date:'2026-11-30', car:'Octavia',     loc:'SHQ0', user:'Josh',     dup:false },
-  { date:'2026-12-01', car:'Audi Q7',    loc:'SHQ0', user:'Josh',     dup:true  },
   { date:'2026-12-02', car:'Octavia',     loc:'SHQ0', user:'Josh',     dup:false },
   { date:'2026-12-03', car:'Octavia',     loc:'SHQ0', user:'Josh',     dup:false },
   { date:'2026-12-07', car:'Octavia',     loc:'SHQ0', user:'Josh',     dup:false },
-  { date:'2026-12-08', car:'Octavia',     loc:'SHQ0', user:'Josh',     dup:true  },
   { date:'2026-12-09', car:'Octavia',     loc:'SHQ0', user:'Josh',     dup:false },
-  { date:'2026-12-01', car:'Audi Q7',    loc:'SHQ0', user:'Andreika', dup:true  },
-  { date:'2026-12-08', car:'Audi Q7',    loc:'SHQ0', user:'Andreika', dup:true  },
+  { date:'2026-12-01', car:'Audi Q7',    loc:'SHQ0', user:'Andreika', dup:false },
+  { date:'2026-12-08', car:'Audi Q7',    loc:'SHQ0', user:'Andreika', dup:false },
   { date:'2026-12-10', car:'Kodiaq',      loc:'SHQ0', user:'Andreika', dup:false },
+  { date:'2026-12-14', car:'BMW',         loc:'SHQ0', user:'Josh',     dup:false },
   { date:'2026-12-15', car:'Audi Q7',    loc:'SHQ0', user:'Andreika', dup:false },
   { date:'2026-12-16', car:'Kodiaq',      loc:'SHQ0', user:'Andreika', dup:false },
+  { date:'2026-12-17', car:'BMW',         loc:'SHQ0', user:'Josh',     dup:false },
 ];
 
 const DAY_CS  = ['Ne','Po','Út','St','Čt','Pá','So'];
 const MON_CS  = ['led','úno','bře','dub','kvě','čvn','čvc','srp','zář','říj','lis','pro'];
 const LOC_CLS = { SHQ0:'SHQ', NHQ0:'NHQ', HHQ0:'HHQ' };
-const CAR_KEY = { 'Mini Cooper':'mini', 'Audi Q7':'audi', 'Kodiaq':'kodiaq', 'Octavia':'octavia' };
-const CAR_RZ  = { 'Mini Cooper':'7AY8867', 'Audi Q7':'6AK5140', 'Kodiaq':'8AN9096', 'Octavia':'9AX0827' };
+const CAR_KEY = { 'Mini Cooper':'mini', 'Audi Q7':'audi', 'Kodiaq':'kodiaq', 'Octavia':'octavia', 'BMW':'bmw' };
+const CAR_RZ  = { 'Mini Cooper':'7AY8867', 'Audi Q7':'6AK5140', 'Kodiaq':'8AN9096', 'Octavia':'9AX0827', 'BMW':'5AD2647' };
 
 let carFilter = 'all', timeFilter = 'upcoming';
 
